@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic ID Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>ID Card Portal</h2>
+            <form id="idForm">
+                <label>Student Information</label>
+                <input type="text" id="inName" placeholder="Full Name" required>
+                <input type="text" id="inMatric" placeholder="Matric No (e.g. FE/CS/24/001)" required>
+                
+                <div class="row">
+                    <select id="inGender">
+                        <option value="">Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <input type="text" id="inState" placeholder="State of Origin">
+                </div>
+
+                <div class="row">
+                    <select id="inLevel">
+                        <option value="">Select Level</option>
+                        <option value="ND I">ND I</option>
+                        <option value="ND II">ND II</option>
+                        <option value="HND I">HND I</option>
+                        <option value="HND II">HND II</option>
+                    </select>
+                    <select id="inDept">
+                        <option value="">Select Dept</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Accountancy">Accountancy</option>
+                        <option value="Statistics">Statistics</option>
+                    </select>
+                </div>
+
+                <select id="inFaculty">
+                    <option value="">Select Faculty</option>
+                    <option value="Applied Science">Applied Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Business Studies">Business Studies</option>
+                </select>
+                
+                <button type="button" class="gen-btn" onclick="generateID()">Generate ID Card</button>
+            </form>
+        </div>
+
+        <div class="card-display">
+            <div id="idCard" class="id-card">
+                <div class="card-header">
+                    <h3>FEDERAL POLYTECHNIC OFFA</h3>
+                    <p>STUDENT IDENTITY CARD</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="photo-slot">
+                        <img src="https://via.placeholder.com/100" id="profilePic">
+                    </div>
+                    
+                    <div class="details">
+                        <h2 id="outName">STUDENT NAME</h2>
+                        <p><strong>Matric No:</strong> <span id="outMatric">---</span></p>
+                        <p><strong>Dept:</strong> <span id="outDept">---</span></p>
+                        <p><strong>Faculty:</strong> <span id="outFaculty">---</span></p>
+                        
+                        <div class="small-info">
+                            <span><strong>Level:</strong> <span id="outLevel">-</span></span>
+                            <span><strong>Gender:</strong> <span id="outGender">-</span></span>
+                        </div>
+                        <p><strong>State:</strong> <span id="outState">---</span></p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <p>2025/2026 ACADEMIC SESSION</p>
+                </div>
+            </div>
+            <button id="printBtn" class="print-btn" onclick="window.print()" style="display:none;">Download/Print PDF</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
