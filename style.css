@@ -1,0 +1,223 @@
+/* General Setup */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 1100px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px;
+    }
+}
+
+/* Form Styles */
+.form-box {
+    flex: 1;
+    max-width: 480px;
+}
+
+.form-box h2 {
+    color: #004d00;
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    display: block;
+    margin: 12px 0 4px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 0;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.gen-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    background: #004d00;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.gen-btn:hover {
+    background: #003300;
+}
+
+/* ID Card Styles */
+.card-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.id-card {
+    width: 360px;          /* more realistic width */
+    height: 225px;         /* better proportion ~1.6:1 */
+    background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    border: 2px solid #004d00;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    display: none;
+    position: relative;
+}
+
+.card-header {
+    background: #004d00;
+    color: gold;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card-header p {
+    margin: 2px 0 0;
+    font-size: 10px;
+    opacity: 0.95;
+}
+
+.card-body {
+    display: flex;
+    padding: 16px;
+    height: calc(100% - 74px); /* header + footer */
+}
+
+.photo-slot {
+    width: 92px;
+    height: 110px;
+    border: 3px solid #004d00;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-right: 16px;
+    background: #eee;
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details {
+    flex: 1;
+}
+
+.details h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #004d00;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.details p {
+    margin: 5px 0;
+    font-size: 11.5px;
+    color: #222;
+}
+
+.details p strong {
+    color: #004d00;
+}
+
+.small-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 11px;
+}
+
+.card-footer {
+    background: #004d00;
+    color: gold;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 10px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Print Button */
+.print-btn {
+    margin-top: 24px;
+    padding: 12px 28px;
+    background: #e67e22;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Print styles */
+@media print {
+    body { background: white; margin: 0; padding: 0; }
+    .container, .form-box, .gen-btn, .print-btn { display: none !important; }
+    .card-display { 
+        width: 100%; 
+        box-shadow: none; 
+        align-items: center; 
+    }
+    .id-card { 
+        display: block !important; 
+        width: 9cm !important;     /* ≈ real ID card width */
+        height: 5.6cm !important; 
+        margin: 20px auto;
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+}
