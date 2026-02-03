@@ -16,7 +16,7 @@ function generateID() {
 
     // Inject into Card
     document.getElementById('outName').innerText = name.toUpperCase();
-    document.getElementById('outMatric').innerText = matric;
+    document.getElementById('outMatric').innerText = matric.toUpperCase();
     document.getElementById('outGender').innerText = gender || "N/A";
     document.getElementById('outState').innerText = state || "N/A";
     document.getElementById('outLevel').innerText = level || "N/A";
