@@ -20,7 +20,7 @@ function generateID() {
     document.getElementById('outGender').innerText = gender || "N/A";
     document.getElementById('outState').innerText = state || "N/A";
     document.getElementById('outLevel').innerText = level || "N/A";
-    document.getElementById('outDept').innerText = dept;
+    document.getElementById('outDept').innerText = dept.toUpperCase();
     document.getElementById('outFaculty').innerText = faculty || "N/A";
 
     // Reveal Card and Print Button
