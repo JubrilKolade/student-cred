@@ -9,8 +9,8 @@ function generateID() {
     const faculty = document.getElementById('inFaculty').value;
 
     // Check required fields
-    if (!name || !matric || !dept || state || level || faculty ) {
-        alert("Please provide Name, Matric Number, State, Faculty, Level and Department.");
+    if (!name || !matric || !dept || state || level || faculty || gender ) {
+        alert("Please provide Name, Matric Number, State, Faculty, Gender, Level and Department.");
         return;
     }
 
